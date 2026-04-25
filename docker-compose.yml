@@ -39,3 +39,21 @@ services:
       DATABASE_URL: sqlite+aiosqlite:///./data/regq.db
       CHROMA_PERSIST_DIR: ./data/chroma
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  regq-ui:
+    build: .
+    depends_on:
+      - regq-api
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./.env:/app/.env
+      - ./streamlit_app.py:/app/streamlit_app.py
+    env_file:
+      - .env
+    environment:
+      API_BASE: http://regq-api:8000
+    command: >
+      sh -c "pip install --quiet 'streamlit>=1.38.0' 'requests>=2.32.0' 'pyvis>=0.3.2' &&
+             streamlit run streamlit_app.py --server.port 8501 --server.address 0.0.0.0"

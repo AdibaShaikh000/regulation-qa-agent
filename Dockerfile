@@ -8,10 +8,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Install Python dependencies from pyproject.toml
-COPY pyproject.toml .
+# Install CPU-only torch first to prevent pip from pulling NVIDIA CUDA wheels
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir ".[dev]"
+    pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
+# Install application dependencies
+COPY pyproject.toml README.md ./
+RUN pip install --no-cache-dir ".[dev]"
 
 # Copy application source
 COPY app/ ./app/
