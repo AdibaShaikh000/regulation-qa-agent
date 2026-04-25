@@ -6,8 +6,7 @@ RegulationQA answers natural language questions about US banking regulations wit
 
 ## Architecture
 
-```
-![Architecture](regulation_qa/images)
+![Architecture](images/architecture.png)
 
 ---
 
